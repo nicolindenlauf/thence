@@ -99,5 +99,5 @@ Thence sends one request at a time to each server. See all [limits](https://gith
 | [Adapters](https://github.com/nicolindenlauf/thence/blob/HEAD/docs/adapters.md) | Your own Python code, e.g. to open pages in a browser |
 | [Limits](https://github.com/nicolindenlauf/thence/blob/HEAD/docs/limits.md) | What it can't do yet |
 
-Bugs and ideas are welcome as [issues](https://github.com/nicolindenlauf/thence/issues). To work on it, see
+What's new is in the [changelog](https://github.com/nicolindenlauf/thence/blob/HEAD/CHANGELOG.md). Bugs and ideas are welcome as [issues](https://github.com/nicolindenlauf/thence/issues). To work on it, see
 [CONTRIBUTING.md](https://github.com/nicolindenlauf/thence/blob/HEAD/CONTRIBUTING.md).

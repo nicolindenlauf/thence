@@ -18,7 +18,8 @@ from thence.source import Request, Table
 from thence.sources import without_comments
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = {path: path.read_text(encoding="utf-8") for path in [ROOT / "README.md", ROOT / "CONTRIBUTING.md", *sorted(ROOT.glob("docs/*.md"))]}
+NAMED = [ROOT / name for name in ("README.md", "CHANGELOG.md", "CONTRIBUTING.md")]
+PAGES = {path: path.read_text(encoding="utf-8") for path in [*NAMED, *sorted(ROOT.glob("docs/*.md"))]}
 ALL = "\n".join(PAGES.values())
 # As the README is on PyPI too, its links are whole.
 HERE = "https://github.com/nicolindenlauf/thence/blob/HEAD/"
@@ -58,6 +59,12 @@ def test_an_example_can_be_loaded(load, example):
 def test_the_schema_it_links_to_is_the_one_of_this_version():
     [linked] = re.findall(r"https://raw\.githubusercontent\.com/nicolindenlauf/thence/(\S+)/schema\.json", ALL)
     assert linked == f"v{version('thence')}"
+
+
+def test_the_changelog_has_this_version():
+    """So that none is published without what is new in it."""
+    versions = re.findall(r"^## \[(\S+)\] - \d{4}-\d\d-\d\d$", PAGES[ROOT / "CHANGELOG.md"], re.MULTILINE)
+    assert versions[0] == version("thence")
 
 
 def test_links_lead_somewhere():

@@ -27,8 +27,9 @@ in `docs/` are tested too.
 
 ## Releasing
 
-1. Set the version with `uv version 0.2.0`, and in the schema's address in `docs/source-files.md`, which has the version's tag in it (a
-   test compares them).
-2. Commit and push that, then push a tag: `git tag v0.2.0 && git push origin v0.2.0`.
+1. Set the version with `uv version 0.3.0`, and in the schema's address in `docs/source-files.md`, which has the version's tag in it.
+2. Say in `CHANGELOG.md` what changes for users. The tests check that the version is there, and in the address.
+3. Commit and push. Once CI is green, push a tag: `git tag v0.3.0 && git push origin v0.3.0`.
 
-GitHub then runs all checks once more and uploads the package to PyPI.
+GitHub then runs all checks once more and uploads the package to PyPI. After that, give the tag a release entry on GitHub with the new part of
+the changelog.

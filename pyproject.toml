@@ -1,6 +1,6 @@
 [project]
 name = "thence"
-version = "0.1.0"
+version = "0.2.0"
 description = "Sync APIs, CSV files and web pages into your database, with one JSON file per source."
 readme = "README.md"
 license = "MIT"
@@ -31,6 +31,7 @@ dependencies = [
 
 [project.urls]
 Documentation = "https://github.com/nicolindenlauf/thence/tree/HEAD/docs"
+Changelog = "https://github.com/nicolindenlauf/thence/blob/HEAD/CHANGELOG.md"
 Repository = "https://github.com/nicolindenlauf/thence"
 Issues = "https://github.com/nicolindenlauf/thence/issues"
 
