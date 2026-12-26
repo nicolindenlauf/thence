@@ -1,0 +1,28 @@
+line-length = 140
+src = ["src", "tests"]
+
+[lint]
+extend-select = [
+    "E",
+    "F",
+    "B",
+    "I",
+    "UP",
+    "SIM",
+    "C4",
+    "FIX001",
+]
+
+[lint.isort]
+combine-as-imports = true
+split-on-trailing-comma = true
+
+[format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+skip-magic-trailing-comma = false
+
+[lint.flake8-tidy-imports]
+# Disallow all relative imports.
+ban-relative-imports = "all"

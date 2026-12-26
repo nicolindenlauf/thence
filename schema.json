@@ -1,0 +1,1440 @@
+{
+  "$defs": {
+    "Answer": {
+      "additionalProperties": false,
+      "description": "How the response is parsed.",
+      "properties": {
+        "as": {
+          "description": "The format: json, ndjson (a JSON value per line), csv, xml, html, lua (a table) or text. Or an adapter of your app, by its\nname.",
+          "enum": [
+            "json",
+            "ndjson",
+            "csv",
+            "xml",
+            "html",
+            "lua",
+            "text"
+          ],
+          "title": "As",
+          "type": "string"
+        },
+        "encoding": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The character encoding, e.g. \"iso-8859-1\". By default: what the server says, or UTF-8.",
+          "title": "Encoding"
+        },
+        "unpack": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How the file is compressed: gzip, or a zip with a single file in it.",
+          "enum": [
+            "gzip",
+            "zip"
+          ],
+          "title": "Unpack"
+        },
+        "delimiter": {
+          "default": ",",
+          "description": "For csv: the character between the columns.",
+          "title": "Delimiter",
+          "type": "string"
+        },
+        "header": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For csv without a header line: the names of the columns.",
+          "title": "Header"
+        },
+        "namespaces": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "description": "For xml: the prefixes used in expressions, each with its namespace.",
+          "title": "Namespaces",
+          "type": "object"
+        },
+        "with": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "default": {},
+          "description": "For an adapter: arguments, by name.",
+          "title": "With",
+          "type": "object"
+        }
+      },
+      "required": [
+        "as"
+      ],
+      "title": "Answer",
+      "type": "object"
+    },
+    "Auto": {
+      "additionalProperties": false,
+      "description": "A number that the database gives each new row. In a table created by Thence, it is the primary key.",
+      "properties": {
+        "format": {
+          "const": "auto",
+          "title": "Format",
+          "type": "string"
+        }
+      },
+      "required": [
+        "format"
+      ],
+      "title": "Auto",
+      "type": "object"
+    },
+    "Basic": {
+      "additionalProperties": false,
+      "description": "HTTP basic authentication: a name and a password, sent with each request.",
+      "properties": {
+        "as": {
+          "const": "basic",
+          "title": "As",
+          "type": "string"
+        },
+        "name": {
+          "description": "The name, e.g. \"${env.SHOP_NAME}\".",
+          "title": "Name",
+          "type": "string"
+        },
+        "password": {
+          "description": "The password, e.g. \"${env.SHOP_PASSWORD}\".",
+          "title": "Password",
+          "type": "string"
+        }
+      },
+      "required": [
+        "as",
+        "name",
+        "password"
+      ],
+      "title": "Basic",
+      "type": "object"
+    },
+    "Bearer": {
+      "additionalProperties": false,
+      "description": "A bearer token, sent as \"Authorization: Bearer …\".",
+      "properties": {
+        "as": {
+          "const": "bearer",
+          "title": "As",
+          "type": "string"
+        },
+        "token": {
+          "description": "The token, e.g. \"${env.SHOP_TOKEN}\".",
+          "title": "Token",
+          "type": "string"
+        }
+      },
+      "required": [
+        "as",
+        "token"
+      ],
+      "title": "Bearer",
+      "type": "object"
+    },
+    "Digest": {
+      "additionalProperties": false,
+      "description": "HTTP digest authentication: a name and a password, which isn't sent itself.",
+      "properties": {
+        "as": {
+          "const": "digest",
+          "title": "As",
+          "type": "string"
+        },
+        "name": {
+          "description": "The name, e.g. \"${env.SHOP_NAME}\".",
+          "title": "Name",
+          "type": "string"
+        },
+        "password": {
+          "description": "The password, e.g. \"${env.SHOP_PASSWORD}\".",
+          "title": "Password",
+          "type": "string"
+        }
+      },
+      "required": [
+        "as",
+        "name",
+        "password"
+      ],
+      "title": "Digest",
+      "type": "object"
+    },
+    "JsonValue": {},
+    "Key": {
+      "additionalProperties": false,
+      "description": "An API key, sent in a header or as a query parameter.",
+      "properties": {
+        "as": {
+          "const": "key",
+          "title": "As",
+          "type": "string"
+        },
+        "key": {
+          "description": "The key, e.g. \"${env.SHOP_KEY}\".",
+          "title": "Key",
+          "type": "string"
+        },
+        "header": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The header it is sent in, e.g. \"X-Api-Key\".",
+          "title": "Header"
+        },
+        "query": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The query parameter it is sent in instead, e.g. \"api_key\".",
+          "title": "Query"
+        }
+      },
+      "required": [
+        "as",
+        "key"
+      ],
+      "title": "Key",
+      "type": "object"
+    },
+    "Link": {
+      "additionalProperties": false,
+      "description": "A foreign key to an existing row of another table: the column holds that row's primary key.",
+      "properties": {
+        "from": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Where the value is in the record: an expression. Anything but a text is the value itself, e.g. false.",
+          "title": "From"
+        },
+        "required": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether a record without a value here is skipped and reported. By default: yes for the key's columns, no for all others.",
+          "title": "Required"
+        },
+        "once": {
+          "default": false,
+          "description": "Whether the column keeps the value it got when the row was inserted.",
+          "title": "Once",
+          "type": "boolean"
+        },
+        "link": {
+          "description": "The column to look the row up by, e.g. \"item.slug\" for the row whose slug is the value found here. If there is no such row,\nor several, that is reported, and the column left empty.",
+          "title": "Link",
+          "type": "string"
+        },
+        "can_be_empty": {
+          "default": false,
+          "description": "Whether there may be no such row. Then only several are reported.",
+          "title": "Can Be Empty",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "from",
+        "link"
+      ],
+      "title": "Link",
+      "type": "object"
+    },
+    "Login": {
+      "additionalProperties": false,
+      "description": "A login request, sent before all others. They can use its response as `login`, e.g. \"Bearer ${login.access_token}\", and\ncarry the cookies it set. After an HTTP 401, the login is repeated. It can have an `auth` of its own, even another login.",
+      "properties": {
+        "url": {
+          "description": "The URL, e.g. \"https://api.example.com/items/${asked.id}\". Inserted values are escaped, slashes too. A URL that is nothing\nbut one `${…}` is used as it is.",
+          "title": "Url",
+          "type": "string"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The HTTP method. By default: POST if there is a body (`json`, `form` or `text`), otherwise GET.",
+          "title": "Method"
+        },
+        "query": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "default": {},
+          "description": "The query parameters. A list is sent as several parameters of the same name.",
+          "title": "Query",
+          "type": "object"
+        },
+        "headers": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "description": "The headers, e.g. {\"X-Api-Version\": \"2\"}. They aren't sent to another server that the request is redirected to.",
+          "title": "Headers",
+          "type": "object"
+        },
+        "json": {
+          "$ref": "#/$defs/JsonValue",
+          "default": null,
+          "description": "The body, as JSON."
+        },
+        "form": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/JsonValue"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The body, as a form.",
+          "title": "Form"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The body, as plain text.",
+          "title": "Text"
+        },
+        "by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The adapter of your app that sends the request, by its name, e.g. one that opens the URL in a browser. By default: HTTP, or\na local file for a URL like \"file:///items.json\".",
+          "title": "By"
+        },
+        "with": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "default": {},
+          "description": "Arguments for that adapter, by name. They can have placeholders too.",
+          "title": "With",
+          "type": "object"
+        },
+        "auth": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Key"
+                },
+                {
+                  "$ref": "#/$defs/Bearer"
+                },
+                {
+                  "$ref": "#/$defs/Basic"
+                },
+                {
+                  "$ref": "#/$defs/Digest"
+                },
+                {
+                  "$ref": "#/$defs/Login"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The authentication: an API key, a bearer token, a name and a password (basic or digest), a login request, or an adapter of\nyour app, by its name.",
+          "title": "Auth"
+        },
+        "as": {
+          "const": "login",
+          "title": "As",
+          "type": "string"
+        },
+        "answer": {
+          "anyOf": [
+            {
+              "enum": [
+                "json",
+                "ndjson",
+                "csv",
+                "xml",
+                "html",
+                "lua",
+                "text"
+              ],
+              "type": "string"
+            },
+            {
+              "$ref": "#/$defs/Answer"
+            }
+          ],
+          "description": "The format of its response, e.g. \"json\"."
+        }
+      },
+      "required": [
+        "url",
+        "as",
+        "answer"
+      ],
+      "title": "Login",
+      "type": "object"
+    },
+    "Nested": {
+      "additionalProperties": false,
+      "description": "A table for nested records. `from` starts at the outer record, which the columns can read as `$parent`.",
+      "properties": {
+        "key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "default": [],
+          "description": "The columns that identify a row. A record with the same key as a row updates it, any other is inserted; without a key, every\nrecord is inserted. In a table created by Thence they are the primary key, unless it has an `auto` column.",
+          "title": "Key"
+        },
+        "columns": {
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Value"
+              },
+              {
+                "$ref": "#/$defs/Records"
+              },
+              {
+                "$ref": "#/$defs/Link"
+              },
+              {
+                "$ref": "#/$defs/Row"
+              },
+              {
+                "$ref": "#/$defs/Auto"
+              }
+            ]
+          },
+          "description": "The columns to write. The table may have others.",
+          "title": "Columns",
+          "type": "object"
+        },
+        "tables": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Nested"
+          },
+          "default": {},
+          "description": "Tables for nested records, e.g. an order's lines.",
+          "title": "Tables",
+          "type": "object"
+        },
+        "indexes": {
+          "default": [],
+          "description": "Indexes, each a list of columns. The key has one already.",
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Indexes",
+          "type": "array"
+        },
+        "existing": {
+          "default": false,
+          "description": "Whether something else creates the table, e.g. your app's migrations. Then it has to have all of these columns, and only its\nrows are written. Otherwise Thence creates the table, and adds missing columns.",
+          "title": "Existing",
+          "type": "boolean"
+        },
+        "from": {
+          "description": "Where the records are: an expression. Each record it finds becomes a row.",
+          "title": "From",
+          "type": "string"
+        },
+        "vanished": {
+          "anyOf": [
+            {
+              "enum": [
+                "keep",
+                "delete"
+              ],
+              "type": "string"
+            },
+            {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "object"
+            }
+          ],
+          "default": "keep",
+          "description": "What happens to a row that the source no longer has: \"keep\" it, \"delete\" it, or set some of its columns, e.g. {\"gone\": true}\n(with a column like \"gone\": {\"from\": false, \"format\": \"bool\"} for the rows it has).",
+          "title": "Vanished"
+        },
+        "can_be_empty": {
+          "default": false,
+          "description": "Whether it may be that no outer record has any of these. By default, that is reported, and no row is taken as vanished, as\nit could be a mistake in `from`.",
+          "title": "Can Be Empty",
+          "type": "boolean"
+        },
+        "parent": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "The foreign key to the outer row: each column with the outer table's column it holds, e.g. {\"order_id\": \"id\"}.",
+          "title": "Parent",
+          "type": "object"
+        }
+      },
+      "required": [
+        "columns",
+        "from",
+        "parent"
+      ],
+      "title": "Nested",
+      "type": "object"
+    },
+    "Pages": {
+      "additionalProperties": false,
+      "description": "Pagination: how to request the next page. Every text here is an expression over the page just read, which also knows `$page`\n(the number of the next page, so 2 at first), `$links` (the Link header, e.g. `$links.next.url`) and `$headers`. The last page\nis where one of them finds nothing, or `while` isn't true. All pages are read as one response: a path such as `items` finds the\nitems of every page, and pages that are lists become one list.",
+      "properties": {
+        "while": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The condition for another page, e.g. \"$page <= total_pages\".",
+          "title": "While"
+        },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The next page's URL, e.g. \"links.next\".",
+          "title": "Url"
+        },
+        "query": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "description": "The query parameters that change, e.g. {\"cursor\": \"next_cursor\"}.",
+          "title": "Query",
+          "type": "object"
+        },
+        "json": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "default": {},
+          "description": "What changes in the JSON body, e.g. {\"variables\": {\"after\": \"data.items.pageInfo.endCursor\"}}.",
+          "title": "Json",
+          "type": "object"
+        }
+      },
+      "title": "Pages",
+      "type": "object"
+    },
+    "Records": {
+      "additionalProperties": false,
+      "description": "A JSON column with a record, or a list of records, each with columns of its own.",
+      "properties": {
+        "from": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Where the value is in the record: an expression. Anything but a text is the value itself, e.g. false.",
+          "title": "From"
+        },
+        "required": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether a record without a value here is skipped and reported. By default: yes for the key's columns, no for all others.",
+          "title": "Required"
+        },
+        "once": {
+          "default": false,
+          "description": "Whether the column keeps the value it got when the row was inserted.",
+          "title": "Once",
+          "type": "boolean"
+        },
+        "format": {
+          "description": "One record, or several.",
+          "enum": [
+            "record",
+            "list of records"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "default": [],
+          "description": "For a list: the columns that identify a record. Of several with the same key, the first is kept.",
+          "title": "Key"
+        },
+        "columns": {
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Value"
+              },
+              {
+                "$ref": "#/$defs/Records"
+              },
+              {
+                "$ref": "#/$defs/Link"
+              },
+              {
+                "$ref": "#/$defs/Row"
+              },
+              {
+                "$ref": "#/$defs/Auto"
+              }
+            ]
+          },
+          "description": "The columns of each record.",
+          "title": "Columns",
+          "type": "object"
+        }
+      },
+      "required": [
+        "from",
+        "format",
+        "columns"
+      ],
+      "title": "Records",
+      "type": "object"
+    },
+    "Request": {
+      "additionalProperties": false,
+      "description": "The request, or requests, that a source's data comes from.",
+      "properties": {
+        "url": {
+          "description": "The URL, e.g. \"https://api.example.com/items/${asked.id}\". Inserted values are escaped, slashes too. A URL that is nothing\nbut one `${…}` is used as it is.",
+          "title": "Url",
+          "type": "string"
+        },
+        "method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The HTTP method. By default: POST if there is a body (`json`, `form` or `text`), otherwise GET.",
+          "title": "Method"
+        },
+        "query": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "default": {},
+          "description": "The query parameters. A list is sent as several parameters of the same name.",
+          "title": "Query",
+          "type": "object"
+        },
+        "headers": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "description": "The headers, e.g. {\"X-Api-Version\": \"2\"}. They aren't sent to another server that the request is redirected to.",
+          "title": "Headers",
+          "type": "object"
+        },
+        "json": {
+          "$ref": "#/$defs/JsonValue",
+          "default": null,
+          "description": "The body, as JSON."
+        },
+        "form": {
+          "anyOf": [
+            {
+              "additionalProperties": {
+                "$ref": "#/$defs/JsonValue"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The body, as a form.",
+          "title": "Form"
+        },
+        "text": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The body, as plain text.",
+          "title": "Text"
+        },
+        "by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The adapter of your app that sends the request, by its name, e.g. one that opens the URL in a browser. By default: HTTP, or\na local file for a URL like \"file:///items.json\".",
+          "title": "By"
+        },
+        "with": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "default": {},
+          "description": "Arguments for that adapter, by name. They can have placeholders too.",
+          "title": "With",
+          "type": "object"
+        },
+        "auth": {
+          "anyOf": [
+            {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/Key"
+                },
+                {
+                  "$ref": "#/$defs/Bearer"
+                },
+                {
+                  "$ref": "#/$defs/Basic"
+                },
+                {
+                  "$ref": "#/$defs/Digest"
+                },
+                {
+                  "$ref": "#/$defs/Login"
+                }
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The authentication: an API key, a bearer token, a name and a password (basic or digest), a login request, or an adapter of\nyour app, by its name.",
+          "title": "Auth"
+        },
+        "each": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/$defs/JsonValue"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Sends a request for each of several items, known as `asked`. Either a database query, e.g. \"select id from item\": one request\nper row (a list of texts is a query of several lines; `:date` and `:time` are those of the run). Or lists of values, e.g.\n{\"year\": [2025, 2026]}: one request per combination.",
+          "title": "Each"
+        },
+        "pages": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Pages"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Pagination, if a response comes in several pages."
+        },
+        "none_on": {
+          "default": [],
+          "description": "The HTTP statuses that mean there is no data for this request, e.g. [404], instead of an error.",
+          "items": {
+            "type": "integer"
+          },
+          "title": "None On",
+          "type": "array"
+        },
+        "wait_on": {
+          "default": [],
+          "description": "The HTTP statuses to retry on later, besides 429, 502, 503 and 504, e.g. [403] for a server that uses it for its rate\nlimit.",
+          "items": {
+            "type": "integer"
+          },
+          "title": "Wait On",
+          "type": "array"
+        },
+        "pause": {
+          "default": 1,
+          "description": "The seconds between two requests to the same server, across all sources of a process.",
+          "minimum": 0,
+          "title": "Pause",
+          "type": "number"
+        },
+        "timeout": {
+          "default": 30,
+          "description": "The seconds to wait for a response.",
+          "exclusiveMinimum": 0,
+          "title": "Timeout",
+          "type": "number"
+        }
+      },
+      "required": [
+        "url"
+      ],
+      "title": "Request",
+      "type": "object"
+    },
+    "Row": {
+      "additionalProperties": false,
+      "description": "A foreign key to a row of another table that is written along with this one, e.g. an order's customer: the column holds that\nrow's primary key. If all of that table's columns are in its key, it keeps every version of a record, each once.",
+      "properties": {
+        "key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "default": [],
+          "description": "The columns that identify a row. A record with the same key as a row updates it, any other is inserted; without a key, every\nrecord is inserted. In a table created by Thence they are the primary key, unless it has an `auto` column.",
+          "title": "Key"
+        },
+        "columns": {
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Value"
+              },
+              {
+                "$ref": "#/$defs/Records"
+              },
+              {
+                "$ref": "#/$defs/Link"
+              },
+              {
+                "$ref": "#/$defs/Row"
+              },
+              {
+                "$ref": "#/$defs/Auto"
+              }
+            ]
+          },
+          "description": "The columns to write. The table may have others.",
+          "title": "Columns",
+          "type": "object"
+        },
+        "tables": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Nested"
+          },
+          "default": {},
+          "description": "Tables for nested records, e.g. an order's lines.",
+          "title": "Tables",
+          "type": "object"
+        },
+        "indexes": {
+          "default": [],
+          "description": "Indexes, each a list of columns. The key has one already.",
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Indexes",
+          "type": "array"
+        },
+        "existing": {
+          "default": false,
+          "description": "Whether something else creates the table, e.g. your app's migrations. Then it has to have all of these columns, and only its\nrows are written. Otherwise Thence creates the table, and adds missing columns.",
+          "title": "Existing",
+          "type": "boolean"
+        },
+        "from": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Where the value is in the record: an expression. Anything but a text is the value itself, e.g. false.",
+          "title": "From"
+        },
+        "required": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether a record without a value here is skipped and reported. By default: yes for the key's columns, no for all others.",
+          "title": "Required"
+        },
+        "once": {
+          "default": false,
+          "description": "Whether the column keeps the value it got when the row was inserted.",
+          "title": "Once",
+          "type": "boolean"
+        },
+        "table": {
+          "description": "The other table's name.",
+          "title": "Table",
+          "type": "string"
+        }
+      },
+      "required": [
+        "columns",
+        "from",
+        "table"
+      ],
+      "title": "Row",
+      "type": "object"
+    },
+    "Table": {
+      "additionalProperties": false,
+      "description": "A table: where its records are, its key and its columns.",
+      "properties": {
+        "key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "default": [],
+          "description": "The columns that identify a row. A record with the same key as a row updates it, any other is inserted; without a key, every\nrecord is inserted. In a table created by Thence they are the primary key, unless it has an `auto` column.",
+          "title": "Key"
+        },
+        "columns": {
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/Value"
+              },
+              {
+                "$ref": "#/$defs/Records"
+              },
+              {
+                "$ref": "#/$defs/Link"
+              },
+              {
+                "$ref": "#/$defs/Row"
+              },
+              {
+                "$ref": "#/$defs/Auto"
+              }
+            ]
+          },
+          "description": "The columns to write. The table may have others.",
+          "title": "Columns",
+          "type": "object"
+        },
+        "tables": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Nested"
+          },
+          "default": {},
+          "description": "Tables for nested records, e.g. an order's lines.",
+          "title": "Tables",
+          "type": "object"
+        },
+        "indexes": {
+          "default": [],
+          "description": "Indexes, each a list of columns. The key has one already.",
+          "items": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": "Indexes",
+          "type": "array"
+        },
+        "existing": {
+          "default": false,
+          "description": "Whether something else creates the table, e.g. your app's migrations. Then it has to have all of these columns, and only its\nrows are written. Otherwise Thence creates the table, and adds missing columns.",
+          "title": "Existing",
+          "type": "boolean"
+        },
+        "from": {
+          "description": "Where the records are: an expression. Each record it finds becomes a row.",
+          "title": "From",
+          "type": "string"
+        },
+        "vanished": {
+          "anyOf": [
+            {
+              "enum": [
+                "keep",
+                "delete"
+              ],
+              "type": "string"
+            },
+            {
+              "additionalProperties": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "object"
+            }
+          ],
+          "default": "keep",
+          "description": "What happens to a row that the source no longer has: \"keep\" it, \"delete\" it, or set some of its columns, e.g. {\"gone\": true}\n(with a column like \"gone\": {\"from\": false, \"format\": \"bool\"} for the rows it has).",
+          "title": "Vanished"
+        },
+        "within": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ],
+          "default": [],
+          "description": "Applies `vanished` after each response, to the rows with the same values in these columns, e.g. \"shop\" where there is one\nrequest per shop. By default: to all rows of the table, once every request has succeeded.",
+          "title": "Within"
+        },
+        "can_be_empty": {
+          "default": false,
+          "description": "Whether a response may have no records for this table. By default, that is a failure, and nothing is written.",
+          "title": "Can Be Empty",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "columns",
+        "from"
+      ],
+      "title": "Table",
+      "type": "object"
+    },
+    "Value": {
+      "additionalProperties": false,
+      "description": "A column with a value.",
+      "properties": {
+        "from": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "integer"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Where the value is in the record: an expression. Anything but a text is the value itself, e.g. false.",
+          "title": "From"
+        },
+        "required": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Whether a record without a value here is skipped and reported. By default: yes for the key's columns, no for all others.",
+          "title": "Required"
+        },
+        "once": {
+          "default": false,
+          "description": "Whether the column keeps the value it got when the row was inserted.",
+          "title": "Once",
+          "type": "boolean"
+        },
+        "format": {
+          "description": "The type of the value. A value of another type is reported, and the column left empty. Or an adapter of your app, by its\nname.",
+          "enum": [
+            "text",
+            "int",
+            "float",
+            "decimal",
+            "bool",
+            "date",
+            "time",
+            "time in s",
+            "time in ms",
+            "list of text",
+            "list of int",
+            "list of float",
+            "list of decimal",
+            "list of bool",
+            "list of date",
+            "list of time",
+            "list of time in s",
+            "list of time in ms",
+            "map of text",
+            "map of int",
+            "map of float",
+            "map of decimal",
+            "map of bool",
+            "map of date",
+            "map of time",
+            "map of time in s",
+            "map of time in ms",
+            "json"
+          ],
+          "title": "Format",
+          "type": "string"
+        },
+        "pattern": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For a date or a time that isn't in ISO 8601: its pattern, e.g. \"%d.%m.%Y\" (Python's strftime codes).",
+          "title": "Pattern"
+        },
+        "zone": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For a time without a time zone: the one it is in, e.g. \"Europe/Berlin\".",
+          "title": "Zone"
+        },
+        "cut_to": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Truncates a time: \"hour\" makes 14:37 a 14:00 (in UTC). Equal times take less space in a compressed database.",
+          "enum": [
+            "hour",
+            "minute",
+            "second"
+          ],
+          "title": "Cut To"
+        },
+        "with": {
+          "additionalProperties": {
+            "$ref": "#/$defs/JsonValue"
+          },
+          "default": {},
+          "description": "For an adapter: arguments, by name.",
+          "title": "With",
+          "type": "object"
+        }
+      },
+      "required": [
+        "from",
+        "format"
+      ],
+      "title": "Value",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "A source: what to request, how to parse the response, and the tables to write.",
+  "properties": {
+    "$schema": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "Where an editor finds the description of this format: this package's schema.json, or one that `thence schema` has printed.",
+      "title": "$Schema"
+    },
+    "id": {
+      "description": "What the source is run by.",
+      "minLength": 1,
+      "title": "Id",
+      "type": "string"
+    },
+    "name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "A name for people to read.",
+      "title": "Name"
+    },
+    "request": {
+      "$ref": "#/$defs/Request"
+    },
+    "answer": {
+      "anyOf": [
+        {
+          "enum": [
+            "json",
+            "ndjson",
+            "csv",
+            "xml",
+            "html",
+            "lua",
+            "text"
+          ],
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/Answer"
+        }
+      ],
+      "description": "The format of the response, e.g. \"json\", or an object with more options."
+    },
+    "tables": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Table"
+      },
+      "description": "The tables to write, by name, in this order. Expressions in them are XPath for html and xml, and JSONata for anything else.\nThey start at the record, and also know `$asked`, `$run`, `$answer` (the whole response), `$parent` (the outer record) and\n`$position` (the record's number, from 1).",
+      "minProperties": 1,
+      "title": "Tables",
+      "type": "object"
+    }
+  },
+  "required": [
+    "id",
+    "request",
+    "answer",
+    "tables"
+  ],
+  "title": "Source",
+  "type": "object"
+}

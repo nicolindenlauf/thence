@@ -1,0 +1,54 @@
+[project]
+name = "thence"
+version = "0.1.0"
+description = "Sync APIs, CSV files and web pages into your database, with one JSON file per source."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Nico Lindenlauf" }]
+keywords = ["api", "csv", "database", "etl", "json", "jsonata", "pagination", "postgresql", "scraping", "sqlite", "sync", "upsert", "xpath"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Database",
+    "Topic :: Internet :: WWW/HTTP",
+    "Typing :: Typed",
+]
+# 3.13 would need other type annotations, and brackets around several types after `except`.
+requires-python = ">=3.14"
+dependencies = [
+    "httpx2>=2.18.1",
+    "jsonata-python>=0.7.2",
+    "lxml>=6.0.2",
+    "pydantic>=2.12.3",
+    "sqlalchemy>=2.0.44",
+    "tzdata>=2026.6 ; sys_platform == 'win32'",  # Windows has no time zones of its own
+]
+
+[project.urls]
+Documentation = "https://github.com/nicolindenlauf/thence/tree/HEAD/docs"
+Repository = "https://github.com/nicolindenlauf/thence"
+Issues = "https://github.com/nicolindenlauf/thence/issues"
+
+[project.scripts]
+thence = "thence.__main__:main"
+
+[dependency-groups]
+dev = [
+    "lxml-stubs>=0.5.1",
+    "psycopg2-binary>=2.9.11",  # the tests' way to PostgreSQL
+    "pytest>=8.3.5",
+    "ruff>=0.11.9",
+    "ty>=0.0.56",
+]
+
+[tool.uv]
+# Only releases that are at least 2 weeks old.
+exclude-newer = "2 weeks"
+
+[build-system]
+requires = ["uv_build>=0.9.0,<1"]
+build-backend = "uv_build"

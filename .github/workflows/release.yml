@@ -1,0 +1,32 @@
+name: Release
+
+# Puts each version that gets a tag on PyPI. That knows this file as its publisher, so there is no token to keep.
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  check:
+    name: CI
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    name: PyPI
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/thence/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: package
+          path: dist/
+      # The tag has to be the package's version, as the schema's address has the tag in it.
+      - run: test -f "dist/thence-${GITHUB_REF_NAME#v}.tar.gz"
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: false
+      - run: uv publish
