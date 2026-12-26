@@ -21,6 +21,7 @@ in `docs/` are tested too.
 | `runs.py`, `locks.py` | Whose turn it is, and how each source is doing |
 | `asking.py`, `auth.py` | Requests: authentication, pagination, retries |
 | `answers.py`, `expressions.py`, `formats.py` | Response formats, expressions, column formats |
+| `queries.py` | Which tables a database query reads |
 | `adapters.py` | What an app adds of its own |
 | `shapes.py`, `database.py` | The tables that all files describe together, and those in the database |
 

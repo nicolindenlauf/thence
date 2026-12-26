@@ -25,6 +25,7 @@ dependencies = [
     "lxml>=6.0.2",
     "pydantic>=2.12.3",
     "sqlalchemy>=2.0.44",
+    "sqlglot>=28.0.0",
     "tzdata>=2026.6 ; sys_platform == 'win32'",  # Windows has no time zones of its own
 ]
 

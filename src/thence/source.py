@@ -25,6 +25,7 @@ from thence.answers import READERS, UNPACKED, Reader
 from thence.auth import AUTHS, LOGIN
 from thence.expressions import Expression, check_template, expression
 from thence.formats import CUT_TO, FORMATS, MORE, Format
+from thence.queries import tables_read
 
 # What a column holds, or is set to: a text is an expression, anything else is the value itself.
 Given = str | bool | int | float | None
@@ -499,6 +500,8 @@ class Source(_Declared):
 
     def _in_request(self, known: Known) -> Iterator[str]:
         yield from self._in_ask("request", self.request, known)
+        if (query := self.request.query_of_each) is not None:
+            yield from _wrong("request.each", tables_read, query)
         if (pages := self.request.pages) is not None:
             for name, text in [("while", pages.while_), *pages.changes()]:
                 yield from _wrong(f"request.pages.{name}", self.answer.expression, text)

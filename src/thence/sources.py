@@ -21,6 +21,7 @@ from thence.adapters import Adapter, Known
 from thence.asking import Asker, Server, Servers
 from thence.database import Database, minding_links
 from thence.locks import kind_of_locks, locks
+from thence.queries import plain, tables_read
 from thence.run import Count, Report, Run
 from thence.runs import RUNS, State, Turn, states
 from thence.shapes import Shape, linked, shapes
@@ -83,8 +84,8 @@ class Sources(Mapping[str, Source]):
 
     def _read_by(self, source: Source) -> list[str]:
         tables = {linked(link)[0] for filling in source.fillings() for link in _links(filling.rows.columns)}
-        query = source.request.query_of_each or ""
-        return [name for name in self._shapes if name in tables or _is_read(name, query)]
+        read = set[str]() if (query := source.request.query_of_each) is None else tables_read(query)
+        return [name for name in self._shapes if name in tables or plain(name) in read]
 
     def needs(self, id_: str) -> frozenset[str]:
         """The sources that fill the tables a source reads."""
@@ -227,13 +228,6 @@ def _engine(database: str | sa.URL | sa.Engine) -> sa.Engine:
         return sa.create_engine(address, poolclass=sa.NullPool)
     except ImportError as error:
         raise ValueError(f"the driver for {address.drivername} can't be loaded ({error})") from error
-
-
-def _is_read(table: str, query: str) -> bool:
-    """Whether a query names a table where SQL has them: after `join`, or in the list after `from`."""
-    name = r"\.".join(rf"[\"`\[]?{re.escape(part)}[\"`\]]?" for part in table.split("."))
-    others = r"(?:[\w.\"`\[\]]+(?:\s+(?:as\s+)?\w+)?\s*,\s*)*"
-    return re.search(rf"\b(?:from\s+{others}|join\s+){name}(?![\w.])", query, re.IGNORECASE) is not None
 
 
 def _links(columns: Mapping[str, Column]) -> Iterator[Link]:

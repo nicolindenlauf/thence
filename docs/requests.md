@@ -49,6 +49,8 @@ or for every row of a database query, e.g. on a table that another source fills:
 }
 ```
 
+Thence sees which tables the query reads, and runs the sources that fill them first.
+
 ### Incremental sync
 
 A query can also look up where the last run ended, to request only what is new. The table then needs `"can_be_empty": true`, as

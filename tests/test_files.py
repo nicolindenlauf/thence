@@ -102,6 +102,11 @@ def changed(**changes: object) -> dict:
         ),
         ({"request__headers": {"Key": "${env.}"}}, "0.json: request.headers: 'env.' is no JSONata (Unexpected end of expression)"),
         ({"request__json": 1, "request__text": "x"}, "0.json: request: only one of json, form and text can be sent along"),
+        (
+            {"request__each": "select id form item"},
+            "0.json: request.each: it is no SQL (Invalid expression / Unexpected token. Line 1, Col: 19.)",
+        ),
+        ({"request__each": "delete from item returning id"}, "0.json: request.each: it is no query, as one that starts with select is"),
         ({"request__none_on": [404, 403], "request__wait_on": [403]}, "0.json: request: 403 can't be both in `none_on` and in `wait_on`"),
         ({"request__pages": {"query": {"page": "$page"}}}, "0.json: request.pages: `while` has to say when there is another page"),
         (
@@ -217,6 +222,23 @@ def test_sources_come_after_those_they_need(load):
         ("select id, item.name\nfrom item join shop.order on true", {"item", "shop.order"}),
         ('select 1 FROM "order", item where exists (select 1 from day)', {"order", "item", "day"}),
         ("select item from items", set()),
+        # However the table is named.
+        ("select id from public.item", {"item"}),
+        ("select id from main.ITEM", {"item"}),
+        ("select id from only item", {"item"}),
+        ("select id from -- all\n item", {"item"}),
+        ("select [id] from `item` indexed by ix_name where name glob 'a*'", {"item"}),
+        ("select id::text from item where tags ? 'x' and data #>> '{a,b}' = 'c'", {"item"}),
+        # Wherever it is read.
+        ("select 1 from generate_series(1, 3) as n, item", {"item"}),
+        ("select 1 from (item join day on true)", {"item", "day"}),
+        ("select (select max(id) from item) as last, case when exists (select 1 from day) then 1 end as open", {"item", "day"}),
+        ("select id from item union select id from day", {"item", "day"}),
+        # Not what only has its name.
+        ("with item as (select * from day) select id from item", {"day"}),
+        ("with item as (select * from item where id > 1) select id from item", {"item"}),
+        ("select 'from item' as x from day -- not from item", {"day"}),
+        ("select id from other.item", set()),
     ],
 )
 def test_a_source_needs_those_that_fill_what_its_query_reads(load, query, needed):
