@@ -8,6 +8,8 @@ Open work only, in this order. What of it users run into is also in docs/limits.
    source doesn't run any more.
 2. **A server that tells one run to wait** is still asked by the others that run beside it, until it tells them too.
 3. **The pause between two requests** holds within one process: two that ask the same server know nothing of each other.
+4. **A server that says in a header of its own when to come back,** as GitHub does for its hourly limit (`x-ratelimit-reset`): only
+   `Retry-After` is read. That can also be later than the 15 minutes that a run waits at most.
 
 ## 2. Being let in
 

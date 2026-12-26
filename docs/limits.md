@@ -5,6 +5,8 @@
 - A response, with all its pages, has to fit into memory.
 - Requests to the same server are sent one at a time.
 - The `pause` between them only holds within one process. Two processes don't know of each other's requests.
+- After a rate limit, a run waits as long as the `Retry-After` header says, but no more than 15 minutes. GitHub's hourly limit has its end
+  in a header of its own, `x-ratelimit-reset`, so a run that exceeds it fails instead of waiting.
 
 **Authentication**
 
