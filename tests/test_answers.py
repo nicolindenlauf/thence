@@ -35,7 +35,6 @@ PLAIN = {"from": "$", "id": "id", "name": "name"}
         ),
         ({"as": "csv", "unpack": "gzip"}, gzip.compress("id,name\n1,Apple\n2,Birne ä".encode()), PLAIN),
         ({"as": "csv", "unpack": "zip"}, packed("some.csv", "id,name\n1,Apple\n2,Birne ä".encode()), PLAIN),
-        ("lua", "return { { id = 1, name = 'Apple' }, { id = 2, name = 'Birne ä' } }", PLAIN),
         ("text", "1: Apple\n2: Birne ä\n", {"from": "$match($, /(\\d): (.*)/)", "id": "groups[0]", "name": "groups[1]"}),
         (
             "html",

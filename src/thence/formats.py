@@ -220,7 +220,7 @@ def _list_of(each: Format) -> Format:
 
 def _map_of(each: Format) -> Format:
     def read(value: object, **given: object) -> dict:
-        # A Lua table without anything in it could be either.
+        # Without anything in it, it can be a list there: PHP has only one kind of array for both.
         if value == []:
             return {}
         if not isinstance(value, dict):

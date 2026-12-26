@@ -189,7 +189,7 @@ def test_an_app_can_have_its_own_formats(site, run, rows, database):
             "0.json: request.with: got an unexpected keyword argument 'key'",
         ),
         ({"request": {"with": {"button": "a"}}}, "0.json: request.with: only an adapter is given something: button"),
-        ({"answer": "excel"}, "0.json: answer: 'excel' is none of json, ndjson, csv, xml, html, lua, text, fixed"),
+        ({"answer": "excel"}, "0.json: answer: 'excel' is none of json, ndjson, csv, xml, html, text, fixed"),
         ({"answer": "fixed"}, "0.json: answer: with: missing a required argument: 'widths'"),
         ({"answer": {"as": "json", "with": {"widths": 1}}}, "0.json: answer: with: only an adapter is given something: widths"),
         (

@@ -53,7 +53,7 @@ def changed(**changes: object) -> dict:
     [
         ({"tabels": {}}, "0.json: tabels: there is nothing of this name"),
         ({"request__url": None}, "0.json: request.url: it is missing"),
-        ({"answer": "yaml"}, "0.json: answer: 'yaml' is none of json, ndjson, csv, xml, html, lua, text"),
+        ({"answer": "yaml"}, "0.json: answer: 'yaml' is none of json, ndjson, csv, xml, html, text"),
         (
             {"item__columns__name": {"from": "name", "format": "string"}},
             "0.json: tables.item.columns.name.format: 'string' is none of text, ",

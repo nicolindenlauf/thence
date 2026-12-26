@@ -14,7 +14,6 @@ from lxml import etree, html
 
 from thence.expressions import Language
 from thence.formats import Digits
-from thence.lua import read_lua
 
 if TYPE_CHECKING:
     from thence.source import Answer
@@ -76,7 +75,6 @@ READERS: dict[str, Reader] = {
     "csv": Reader(_csv, text=True, empty_is_nothing=True),
     "xml": Reader(_xml, text=True, language="xpath of xml", empty_is_nothing=True),
     "html": Reader(_html, text=True, language="xpath of html", empty_is_nothing=True),
-    "lua": Reader(read_lua, text=True),
     "text": Reader(str, text=True, empty_is_nothing=True),
 }
 

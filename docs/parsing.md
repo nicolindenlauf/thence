@@ -7,7 +7,6 @@
 | `json`, `ndjson` | JSON, or a JSON value per line | JSONata |
 | `csv` | A table with a header line. Several columns of the same name become a list | JSONata |
 | `html`, `xml` | A web page, or a document | XPath |
-| `lua` | A Lua table, as the data modules of wikis are | JSONata |
 | `text` | Plain text | JSONata |
 
 An object has more options, e.g. for a zipped CSV file with semicolons:
@@ -20,7 +19,7 @@ An object has more options, e.g. for a zipped CSV file with semicolons:
 | `delimiter`, `header` | For `csv`: the character between columns, and the column names if there is no header line |
 | `namespaces` | For `xml`: the prefixes used in expressions, each with its namespace |
 
-An empty text counts as no value, except in JSON and Lua, which have their own way to say that.
+An empty text counts as no value, except in JSON, which has `null` for that.
 
 For anything else, such as Excel files, add [an adapter](adapters.md).
 

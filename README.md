@@ -70,7 +70,7 @@ report = sources.run("releases", "sqlite:///app.db")
 
 ## What it can do
 
-- **Read** JSON, NDJSON, CSV, XML, HTML and Lua tables, with [JSONata](https://docs.jsonata.org) or XPath expressions.
+- **Read** JSON, NDJSON, CSV, XML, HTML and plain text, with [JSONata](https://docs.jsonata.org) or XPath expressions.
 - **Log in** with API keys, bearer tokens, basic and digest authentication, or a login request such as OAuth 2 client credentials.
 - **Request** page after page, one item after another, or one URL per row of a database query.
 - **Write** nested records, foreign keys, JSON columns and every version of a record.

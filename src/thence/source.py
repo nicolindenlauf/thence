@@ -98,8 +98,7 @@ class Answer(_Declared):
     """How the response is parsed."""
 
     as_: str = Field(alias="as", json_schema_extra={"enum": list(READERS)})
-    """The format: json, ndjson (a JSON value per line), csv, xml, html, lua (a table) or text. Or an adapter of your app, by its
-    name."""
+    """The format: json, ndjson (a JSON value per line), csv, xml, html or text. Or an adapter of your app, by its name."""
     encoding: str | None = None
     """The character encoding, e.g. "iso-8859-1". By default: what the server says, or UTF-8."""
     unpack: str | None = Field(default=None, json_schema_extra={"enum": list(UNPACKED)})

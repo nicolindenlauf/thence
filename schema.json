@@ -5,14 +5,13 @@
       "description": "How the response is parsed.",
       "properties": {
         "as": {
-          "description": "The format: json, ndjson (a JSON value per line), csv, xml, html, lua (a table) or text. Or an adapter of your app, by its\nname.",
+          "description": "The format: json, ndjson (a JSON value per line), csv, xml, html or text. Or an adapter of your app, by its name.",
           "enum": [
             "json",
             "ndjson",
             "csv",
             "xml",
             "html",
-            "lua",
             "text"
           ],
           "title": "As",
@@ -440,7 +439,6 @@
                 "csv",
                 "xml",
                 "html",
-                "lua",
                 "text"
               ],
               "type": "string"
@@ -1408,7 +1406,6 @@
             "csv",
             "xml",
             "html",
-            "lua",
             "text"
           ],
           "type": "string"
