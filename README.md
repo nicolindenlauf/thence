@@ -15,8 +15,10 @@ releases: download: 77 rows, 77 new, 0 changed, 0 gone
 ## Quick start
 
 ```sh
-pip install thence     # Python 3.14 or newer; for PostgreSQL, add a driver such as psycopg2-binary
+pip install thence
 ```
+
+It needs Python 3.14 or newer. For PostgreSQL, also install a driver such as `psycopg2-binary`.
 
 Save this as `sources/releases.jsonc`. It gets the releases of two projects from GitHub, and each release's downloads into a
 second table:
