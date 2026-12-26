@@ -210,7 +210,10 @@ def test_sources_come_after_those_they_need(load):
     c = reading("c", "note", "select 1 as id from parts")
     sources = load(a, b, c, FILE)
     assert [sources.needs(id_) for id_ in ("a", "b", "c", "it")] == [{"it"}, {"a", "it"}, set(), set()]
-    assert sources.ordered(["b", "c", "a"]) == ["a", "b", "c"]
+    ordered = sources.ordered(["b", "c", "a", "b"])
+    assert (sorted(ordered), ordered.index("a") < ordered.index("b")) == (["a", "b", "c"], True)
+    with pytest.raises(KeyError, match="d"):
+        sources.ordered(["a", "d"])
     with pytest.raises(ValueError, match="a needs b needs a: none of them can be first"):
         load(reading("a", "part", "select id from price"), b, FILE)
 

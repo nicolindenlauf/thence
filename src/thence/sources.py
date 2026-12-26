@@ -6,7 +6,7 @@ import re
 from collections.abc import Generator, Iterable, Iterator, Mapping
 from contextlib import closing, contextmanager
 from datetime import datetime
-from graphlib import TopologicalSorter
+from graphlib import CycleError, TopologicalSorter
 from importlib.metadata import version
 from pathlib import Path
 from queue import SimpleQueue
@@ -60,7 +60,7 @@ class Sources(Mapping[str, Source]):
         # (see Request.each).
         self._fills = {id_: {filling.table for filling in source.fillings()} for id_, source in self._sources.items()}
         self._reads = {id_: self._read_by(source) for id_, source in self._sources.items()}
-        self.ordered(self._sources)
+        self._needed = self._all_needed()
         # Several sources may be on one.
         self._servers = Servers(Server)
 
@@ -91,26 +91,20 @@ class Sources(Mapping[str, Source]):
         """The sources that fill the tables a source reads."""
         return frozenset(needed for name in self._reads[id_] for needed in self._shapes[name].filled_by) - {id_}
 
-    def _needed(self, id_: str) -> set[str]:
-        """The sources that one needs, and all that those need."""
-        return {needed for direct in self.needs(id_) for needed in (direct, *self._needed(direct))}
+    def _all_needed(self) -> dict[str, set[str]]:
+        """What each source needs, and all that those need: in an order that they can run in."""
+        needed: dict[str, set[str]] = {}
+        try:
+            for id_ in TopologicalSorter({id_: sorted(self.needs(id_)) for id_ in self}).static_order():
+                needed[id_] = {each for direct in self.needs(id_) for each in (direct, *needed[direct])}
+        except CycleError as error:
+            raise ValueError(f"{' needs '.join(reversed(error.args[1]))}: none of them can be first") from None
+        return needed
 
     def ordered(self, ids: Iterable[str]) -> list[str]:
         """Some sources, each after those of them that it needs."""
-        ids = list(ids)
-        found: list[str] = []
-
-        def add(id_: str, waiting: tuple[str, ...]) -> None:
-            if id_ in waiting:
-                raise ValueError(f"{' needs '.join([*waiting[waiting.index(id_) :], id_])}: none of them can be first")
-            for needed in sorted(self.needs(id_)):
-                add(needed, (*waiting, id_))
-            if id_ not in found:
-                found.append(id_)
-
-        for id_ in ids:
-            add(id_, ())
-        return [id_ for id_ in found if id_ in ids]
+        places = {id_: place for place, id_ in enumerate(self._needed)}
+        return sorted(dict.fromkeys(ids), key=places.__getitem__)
 
     def prepare(self, database: str | sa.URL | sa.Engine) -> None:
         """Makes the tables of all sources where there are none yet, and adds what they lack, as a run does with its own: so that
@@ -173,7 +167,7 @@ class Sources(Mapping[str, Source]):
                 report = self._run_beside_others(id_, engine)
             over.put((id_, report))
 
-        order = TopologicalSorter({id_: self._needed(id_).intersection(ids) for id_ in ids})
+        order = TopologicalSorter({id_: self._needed[id_].intersection(ids) for id_ in ids})
         order.prepare()
         while order.is_active():
             for id_ in order.get_ready():
