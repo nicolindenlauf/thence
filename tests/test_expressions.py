@@ -3,6 +3,8 @@
 from collections.abc import Callable
 from threading import Event, Thread
 
+import pytest
+
 from thence.expressions import expression
 
 
@@ -35,3 +37,20 @@ def test_what_several_threads_evaluate_at_once_stays_as_it_was():
     values.append(found.value(Read(lambda: (second_reads.set(), first_is_over.wait(5)), name="second"), {}))
     assert values == ["first", "second"]
     assert vars(shared) == before
+
+
+@pytest.mark.parametrize(
+    ("text", "names"),
+    [
+        ("price.amount", {"price", "amount"}),
+        ("`Its price` ? a : b", {"Its price", "a", "b"}),
+        ("$sum(items[type = 'dried fruit'].price)", {"items", "type", "price"}),
+        ("{ 'size': $match(size, /(\\d+) kg/).groups[0] }", {"size", "groups"}),
+        ("($double := function($n){ $n * 2 }; $map(prices, $double))", {"prices"}),
+        ("$asked.id & ' of the shop'", {"id"}),
+        ("'a fixed text'", set()),
+    ],
+)
+def test_the_fields_that_an_expression_reads_are_known(text, names):
+    """Not the words in its texts, nor what it calls something itself."""
+    assert expression(text, "jsonata").names == names

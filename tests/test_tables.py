@@ -233,6 +233,12 @@ def test_a_column_that_no_record_has_is_told(site, run):
     assert (report.problems, report.unused) == (["fruit.name: none of 2 records has name"], ["fruit: nmae"])
 
 
+def test_a_field_is_unused_whatever_a_text_says(site, run):
+    site[IT] = [{"id": 1, "color": "red", "size": 2}]
+    columns = {"id": number("id"), "note": text("'of no color'"), "large": {"from": "size > 1", "format": "bool"}}
+    assert run(source({"fruit": {"from": "$", "key": "id", "columns": columns}})).unused == ["fruit: color"]
+
+
 def test_columns_can_be_required_or_not(site, run, rows):
     columns = {
         "id": {**number("id"), "required": False},

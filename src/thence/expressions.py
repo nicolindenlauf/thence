@@ -5,12 +5,13 @@ Both can read what is known besides the record they are about, as `$asked.slug` 
 
 import math
 import re
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterator, Mapping
 from copy import copy
 from functools import cache
 from typing import Literal, Protocol, cast
 
 import jsonata
+from jsonata.parser import Parser
 from lxml import etree
 
 Language = Literal["jsonata", "xpath of html", "xpath of xml"]
@@ -26,7 +27,7 @@ _NOWHERE = etree.Element("nowhere")
 
 
 class Expression(Protocol):
-    # The names it reads of a record, as far as its text says them.
+    # The names it reads of a record, as far as it says them.
     names: frozenset[str]
 
     def records(self, at: object, known: Mapping[str, object]) -> list | None:
@@ -59,8 +60,10 @@ class _Jsonata:
             self._expression = jsonata.Jsonata(text)
         except REFUSED as error:
             raise ValueError(f"{text!r} is no JSONata ({error})") from None
-        self._known = [name for name in KNOWN if re.search(rf"\${name}\b", text)]
-        self.names = frozenset(quoted or name for quoted, name in re.findall(r"`([^`]+)`|(?<![\w$'\"])([A-Za-z_]\w*)", text))
+        parts = list(_parts(self._expression.ast))
+        variables = {part.value for part in parts if part.type == "variable"}
+        self._known = [name for name in KNOWN if name in variables]
+        self.names = frozenset(str(part.value) for part in parts if part.type == "name")
 
     def records(self, at: object, known: Mapping[str, object]) -> list | None:
         found = self.value(at, known)
@@ -71,6 +74,16 @@ class _Jsonata:
         # So each evaluation has one of its own for that: other threads may be at the same.
         its = jsonata.Jsonata.CURRENT.jsonata = copy(self._expression)
         return its.evaluate(at, {name: known.get(name) for name in self._known})
+
+
+def _parts(tree: object) -> Iterator[Parser.Symbol]:
+    """All that an expression is made of, as the library has read it."""
+    if isinstance(tree, Parser.Symbol):
+        yield tree
+        tree = list(vars(tree).values())
+    if isinstance(tree, list):
+        for part in tree:
+            yield from _parts(part)
 
 
 class _XPath:
