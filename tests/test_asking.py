@@ -19,7 +19,7 @@ def test_a_request_is_filled_in(site, run, monkeypatch):
         item(
             url="https://example.com/${asked.name}?fixed=1",
             each={"name": ["a/b c"]},
-            query={"on": "${run.date}", "key": "${env.KEY}", "tags": ["x", "${asked.name}"], "limit": 5},
+            query={"on": "${run.date}", "key": "${env.KEY}", "tags": ["x", "${asked.name}"], "limit": 5, "id": "${asked.name}|${env.KEY}"},
             headers={"Authorization": "Basic ${$base64encode('me:' & env.KEY)}"},
         )
     )
@@ -28,6 +28,7 @@ def test_a_request_is_filled_in(site, run, monkeypatch):
     assert asked.method == "GET"
     assert asked.url.params.multi_items() == [
         ("fixed", "1"), ("on", datetime.now(UTC).date().isoformat()), ("key", "k&y"), ("tags", "x"), ("tags", "a/b c"), ("limit", "5"),
+        ("id", "a/b c|k&y"),
     ]  # fmt: skip
     assert asked.headers["Authorization"] == f"Basic {b64encode(b'me:k&y').decode()}"
     assert asked.headers["User-Agent"] == f"thence/{version('thence')}"

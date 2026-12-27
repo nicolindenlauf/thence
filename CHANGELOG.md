@@ -2,6 +2,12 @@
 
 What changes for you with each version. Until 1.0, a version that can break something gets a new second number, as 0.2.0 does.
 
+## Unreleased
+
+### Fixed
+
+- **A text that begins and ends with a placeholder**, such as `${asked.id}|${asked.day}`, failed as an invalid expression when the source ran.
+
 ## [0.2.0] - 2026-12-26
 
 ### Removed

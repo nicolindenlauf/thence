@@ -153,7 +153,7 @@ def _expression(text: str, language: Language, namespaces: tuple[tuple[str, str]
 
 
 # An expression in a request's text.
-_PLACE = re.compile(r"\$\{(.*?)\}")
+_PLACE = re.compile(r"\$\{([^}]*)\}")
 
 
 def check_template(given: object) -> None:
