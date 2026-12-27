@@ -39,7 +39,7 @@ Trailing commas are still a mistake, as in JSON.
 Add this line to a file, and your editor completes every key, explains it on hover and marks mistakes:
 
 ```json
-{ "$schema": "https://raw.githubusercontent.com/nicolindenlauf/thence/v0.2.0/schema.json" }
+{ "$schema": "https://raw.githubusercontent.com/nicolindenlauf/thence/v0.2.1/schema.json" }
 ```
 
 VS Code first asks you to trust that address.

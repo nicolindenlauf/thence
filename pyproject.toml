@@ -1,6 +1,6 @@
 [project]
 name = "thence"
-version = "0.2.0"
+version = "0.2.1"
 description = "Sync APIs, CSV files and web pages into your database, with one JSON file per source."
 readme = "README.md"
 license = "MIT"

@@ -2,7 +2,7 @@
 
 What changes for you with each version. Until 1.0, a version that can break something gets a new second number, as 0.2.0 does.
 
-## Unreleased
+## [0.2.1] - 2026-12-27
 
 ### Fixed
 
@@ -33,5 +33,6 @@ What changes for you with each version. Until 1.0, a version that can break some
 
 The first release.
 
+[0.2.1]: https://github.com/nicolindenlauf/thence/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/nicolindenlauf/thence/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/nicolindenlauf/thence/releases/tag/v0.1.0
